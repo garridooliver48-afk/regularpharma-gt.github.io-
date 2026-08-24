@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REGULARPHARMA GT S.A | Gestión Regulatoria</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Librería para generar PDFs desde el navegador -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          colors: {
+            regula: {
+              navy: '#0F2537', dark: '#091621', lightNavy: '#1E3A56',
+              beige: '#F7F4EB', beigeCard: '#EFE9DA',
+              accent: '#C59B63', accentHover: '#B0854D',
+              semRojo: '#E53E3E', semNaranja: '#ED8936', semAmarillo: '#ECC94B', semVerde: '#48BB78'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    .fade-in { animation: fadeIn 0.25s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased h-screen overflow-hidden">
+
+  <!-- ========================================== -->
+  <!-- VISTA 1: LANDING PAGE PÚBLICA              -->
+  <!-- ========================================== -->
+  <div id="view-landing" class="app-view h-screen overflow-y-auto bg-regula-beige relative">
+    <nav class="sticky top-0 z-50 bg-regula-navy/95 backdrop-blur-md text-white border-b border-regula-accent/20">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <!-- LOGO AGENCIA REGULATORIA -->
+        <div class="flex items-center space-x-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-regula-accent to-amber-200 flex items-center justify-center text-regula-navy shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+              <path fill-rule="evenodd" d="M11.97 2.49a.75.75 0 01.06 0l8.25 3.535a.75.75 0 01.47.697v6.096c0 4.148-2.604 7.925-6.52 9.605a.75.75 0 01-.46 0c-3.916-1.68-6.52-5.457-6.52-9.605V6.722a.75.75 0 01.47-.697l8.25-3.535zM12 7.5a.75.75 0 01.75.75v2.25H15a.75.75 0 010 1.5h-2.25V14.25a.75.75 0 01-1.5 0V12H9a.75.75 0 010-1.5h2.25V8.25A.75.75 0 0112 7.5z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <span class="text-xl font-extrabold tracking-tight text-white">REGULARPHARMA <span class="text-regula-accent">GT S.A</span></span>
+        </div>
+        <div class="flex space-x-4 items-center">
+          <button onclick="scrollToContacto()" class="hidden md:block text-sm font-medium hover:text-regula-accent transition">Contacto</button>
+          <button onclick="switchAppView('view-login')" class="bg-regula-accent hover:bg-regula-accentHover text-regula-navy font-bold px-5 py-2.5 rounded-full transition-all shadow-md">
+            Portal de Clientes
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="bg-regula-navy text-white py-32 text-center px-6 relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-regula-accent/10 blur-3xl"></div>
+      <h1 class="text-4xl md:text-6xl font-extrabold mb-6 relative z-10">Gestión Regulatoria Farmacéutica <br><span class="text-regula-accent">en un solo lugar</span></h1>
+      <p class="text-slate-300 max-w-2xl mx-auto mb-10 relative z-10 text-lg">Centralizamos sus registros, renovaciones, licencias y documentación ante el DRCPFA para que conozca en tiempo real el estado de sus procesos.</p>
+      <div class="flex justify-center gap-4 relative z-10">
+        <!-- BOTÓN ARREGLADO DE ASESORÍA -->
+        <button onclick="scrollToContacto()" class="border-2 border-regula-accent text-regula-accent hover:bg-regula-accent hover:text-regula-navy px-8 py-4 rounded-xl font-bold transition">Solicitar Asesoría</button>
+        <button onclick="switchAppView('view-login')" class="bg-regula-accent text-regula-navy hover:bg-regula-accentHover px-8 py-4 rounded-xl font-bold transition shadow-lg">Acceso al Portal</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE CONTACTO -->
+    <section id="contacto" class="py-24 max-w-4xl mx-auto px-6 fade-in">
+      <div class="bg-white rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
+        <div class="bg-regula-lightNavy text-white p-10">
+          <h3 class="text-2xl font-bold mb-4">Solicitar Asesoría</h3>
+          <p class="text-slate-300 text-sm mb-8">Déjenos sus datos y un analista regulatorio se comunicará con usted para evaluar su portafolio de productos.</p>
+          <ul class="space-y-4 text-sm text-slate-300">
+            <li><i class="fa-solid fa-location-dot text-regula-accent mr-2"></i> Zona 9, Ciudad de Guatemala</li>
+            <li><i class="fa-solid fa-envelope text-regula-accent mr-2"></i> info@regularpharmagt.com</li>
+          </ul>
+        </div>
+        <div class="p-10">
+          <form onsubmit="event.preventDefault(); alert('¡Formulario enviado con éxito! Nos contactaremos pronto.');">
+            <div class="space-y-4">
+              <input type="text" placeholder="Nombre completo" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-regula-accent" required>
+              <input type="text" placeholder="Empresa Farmacéutica" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-regula-accent" required>
+              <input type="email" placeholder="Correo electrónico" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-regula-accent" required>
+              <button type="submit" class="w-full bg-regula-navy hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition">Enviar Solicitud</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- VISTA 2: LOGIN (CON SELECTOR DE PERFILES)  -->
+  <!-- ========================================== -->
+  <div id="view-login" class="app-view hidden h-screen bg-slate-100 flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden fade-in">
+      <div class="bg-regula-navy p-6 text-center relative">
+          <button onclick="switchAppView('view-landing')" class="absolute left-4 top-4 text-slate-400 hover:text-white"><i class="fa-solid fa-arrow-left"></i></button>
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-tr from-regula-accent to-amber-200 flex items-center justify-center text-regula-navy shadow-lg mx-auto mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8"><path fill-rule="evenodd" d="M11.97 2.49a.75.75 0 01.06 0l8.25 3.535a.75.75 0 01.47.697v6.096c0 4.148-2.604 7.925-6.52 9.605a.75.75 0 01-.46 0c-3.916-1.68-6.52-5.457-6.52-9.605V6.722a.75.75 0 01.47-.697l8.25-3.535zM12 7.5a.75.75 0 01.75.75v2.25H15a.75.75 0 010 1.5h-2.25V14.25a.75.75 0 01-1.5 0V12H9a.75.75 0 010-1.5h2.25V8.25A.75.75 0 0112 7.5z" clip-rule="evenodd" /></svg>
+          </div>
+          <h2 class="text-xl font-extrabold text-white tracking-wide">REGULARPHARMA GT S.A</h2>
+          <p class="text-regula-accent text-sm mt-1">Portal Exclusivo de Clientes</p>
+      </div>
+      <div class="p-8">
+        <form onsubmit="event.preventDefault(); doLogin();">
+          <div class="mb-5">
+            <label class="block text-sm font-bold text-slate-700 mb-2">Selecciona un Perfil de Demostración:</label>
+            <select id="user-select" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-regula-navy text-sm font-medium bg-slate-50 cursor-pointer">
+              <option value="oliver">Oliver Garrido (Laboratorios FarmaVita S.A.)</option>
+              <option value="javier">Javier Marroquín (BioFarma Internacional S.A.)</option>
+              <option value="bryan">Bryan Bran (Distribuidora Médica Global)</option>
+            </select>
+          </div>
+          <div class="mb-6">
+            <label class="block text-sm font-bold text-slate-700 mb-2">Contraseña Segura</label>
+            <input type="password" value="********" readonly class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-regula-navy text-sm font-medium bg-slate-100 text-slate-400">
+          </div>
+          <button type="submit" class="w-full bg-regula-accent hover:bg-regula-accentHover text-regula-navy font-bold py-3 rounded-xl transition-all shadow-md">
+            Ingresar a mi Plataforma
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- VISTA 3: PORTAL DEL CLIENTE (INTERNO)      -->
+  <!-- ========================================== -->
+  <div id="view-portal" class="app-view hidden h-screen flex w-full relative">
+    
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-regula-navy text-slate-300 flex flex-col shadow-xl z-20 shrink-0">
+      <div class="p-5 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 shrink-0 rounded-lg bg-gradient-to-tr from-regula-accent to-amber-200 flex items-center justify-center text-regula-navy shadow-md">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path fill-rule="evenodd" d="M11.97 2.49a.75.75 0 01.06 0l8.25 3.535a.75.75 0 01.47.697v6.096c0 4.148-2.604 7.925-6.52 9.605a.75.75 0 01-.46 0c-3.916-1.68-6.52-5.457-6.52-9.605V6.722a.75.75 0 01.47-.697l8.25-3.535zM12 7.5a.75.75 0 01.75.75v2.25H15a.75.75 0 010 1.5h-2.25V14.25a.75.75 0 01-1.5 0V12H9a.75.75 0 010-1.5h2.25V8.25A.75.75 0 0112 7.5z" clip-rule="evenodd" /></svg>
+          </div>
+          <span class="text-[13px] font-extrabold text-white leading-tight tracking-wider">REGULARPHARMA<br><span class="text-regula-accent">GT S.A</span></span>
+        </div>
+      </div>
+      <nav class="flex-1 overflow-y-auto py-4">
+        <ul class="space-y-1 px-3 text-sm font-medium">
+          <li><button data-target="dashboard" onclick="navigatePortal('dashboard')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-white transition"><i class="fa-solid fa-house w-5"></i> Dashboard</button></li>
+          <li><button data-target="mis-tramites" onclick="navigatePortal('mis-tramites')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 transition"><i class="fa-solid fa-folder-open w-5"></i> Mis Trámites</button></li>
+          <li><button data-target="nuevo-tramite" onclick="navigatePortal('nuevo-tramite')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 transition text-regula-accent"><i class="fa-solid fa-plus w-5"></i> Iniciar Trámite</button></li>
+          <li class="my-4 border-t border-white/5 pt-4 uppercase text-[10px] tracking-wider text-slate-500 px-3">Gestión Documental</li>
+          <li><button data-target="mis-productos" onclick="navigatePortal('mis-productos')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 transition"><i class="fa-solid fa-capsules w-5"></i> Mis Productos</button></li>
+          <li><button data-target="licencias" onclick="navigatePortal('licencias')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 transition"><i class="fa-solid fa-certificate w-5"></i> Mis Licencias</button></li>
+          <li><button data-target="calendario" onclick="navigatePortal('calendario')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 transition"><i class="fa-solid fa-calendar-days w-5"></i> Calendario</button></li>
+        </ul>
+      </nav>
+      <div class="p-4 border-t border-white/10">
+        <div class="flex items-center gap-3 px-2 py-2 mb-2">
+          <div class="w-8 h-8 shrink-0 rounded-full bg-slate-700 flex items-center justify-center text-xs text-white font-bold border border-slate-500 user-initials"></div>
+          <div class="truncate">
+            <p class="text-xs font-bold text-white truncate user-name"></p>
+            <p class="text-[10px] text-slate-400 user-role"></p>
+          </div>
+        </div>
+        <button onclick="switchAppView('view-landing')" class="w-full text-left text-xs text-slate-400 hover:text-regula-semRojo px-2 py-1 transition"><i class="fa-solid fa-arrow-right-from-bracket mr-1"></i> Cerrar Sesión</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden bg-slate-50 relative">
+      <header class="bg-white border-b border-slate-200 h-16 flex items-center justify-between px-6 shrink-0 z-10 shadow-sm">
+        <h1 class="text-lg font-bold text-regula-navy">Panel de Cliente</h1>
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-2 pl-4 border-l border-slate-200">
+            <div class="w-8 h-8 rounded-xl bg-regula-beige flex items-center justify-center text-sm text-regula-accent border border-regula-accent/30"><i class="fa-solid fa-building"></i></div>
+            <span class="text-sm font-bold text-regula-navy company-name"></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="flex-1 overflow-y-auto p-6" id="portal-scroll">
+        <div class="max-w-6xl mx-auto">
+
+          <!-- ================= DASHBOARD ================= -->
+          <div id="dashboard" class="portal-section fade-in">
+            <div class="mb-6">
+              <h2 class="text-2xl font-bold text-regula-navy">Bienvenido, <span class="user-name"></span></h2>
+              <p class="text-slate-500 text-sm mt-1">Resumen del estado regulatorio de <span class="company-name font-bold"></span> al día de hoy.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+              <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="text-slate-500 text-xs font-bold uppercase mb-1">Registros Vigentes</div>
+                <div class="text-3xl font-bold text-regula-navy kpi-vigentes"></div>
+              </div>
+              <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="text-slate-500 text-xs font-bold uppercase mb-1">Trámites en MSPAS</div>
+                <div class="text-3xl font-bold text-regula-navy kpi-tramites"></div>
+              </div>
+              <div class="bg-white p-5 rounded-2xl border border-yellow-200 shadow-sm bg-yellow-50/30">
+                <div class="text-yellow-600 text-xs font-bold uppercase mb-1">Vencimientos (90d)</div>
+                <div class="text-3xl font-bold text-regula-semAmarillo kpi-vencimientos"></div>
+              </div>
+              <div class="bg-white p-5 rounded-2xl border border-red-200 shadow-sm bg-red-50/50">
+                <div class="text-red-600 text-xs font-bold uppercase mb-1">Prevenciones</div>
+                <div class="text-3xl font-bold text-regula-semRojo kpi-urgentes"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- Alertas dinámicas -->
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                <div class="px-5 py-4 border-b border-slate-100 bg-slate-50 font-bold text-regula-navy">Semáforo de Alertas</div>
+                <div class="p-2 flex-1" id="alerts-container">
+                  <!-- JS Injects Here -->
+                </div>
+              </div>
+              <!-- Expedientes Rápidos -->
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                <div class="px-5 py-4 border-b border-slate-100 bg-slate-50 font-bold text-regula-navy flex justify-between">Gestiones en Curso</div>
+                <div class="p-5 space-y-5 flex-1" id="recent-container">
+                  <!-- JS Injects Here -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= MIS PRODUCTOS ================= -->
+          <div id="mis-productos" class="portal-section hidden fade-in">
+            <h2 class="text-2xl font-bold text-regula-navy mb-6">Catálogo de Productos - <span class="company-name"></span></h2>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="p-4 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
+                <input type="text" placeholder="Buscar medicamento/producto..." class="px-3 py-2 text-sm border border-slate-200 rounded-lg w-72 focus:outline-none focus:border-regula-navy">
+                <button onclick="exportarExcel()" class="bg-regula-navy text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-slate-800 transition"><i class="fa-solid fa-file-export mr-1"></i> Exportar Excel</button>
+              </div>
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-100 text-slate-600 text-[10px] uppercase font-bold tracking-wider">
+                  <tr>
+                    <th class="px-5 py-3">Nombre Comercial y Forma</th>
+                    <th class="px-5 py-3">Principio Activo / Componente</th>
+                    <th class="px-5 py-3">No. Registro Sanitario</th>
+                    <th class="px-5 py-3">Vencimiento</th>
+                    <th class="px-5 py-3 text-center">Estado</th>
+                    <th class="px-5 py-3 text-center">PDF</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100" id="products-table">
+                  <!-- JS Injects Here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ================= LICENCIAS ================= -->
+          <div id="licencias" class="portal-section hidden fade-in">
+            <h2 class="text-2xl font-bold text-regula-navy mb-6">Licencias y Certificaciones</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="licencias-container">
+               <!-- JS Injects Here -->
+            </div>
+          </div>
+
+          <!-- ================= CALENDARIO ================= -->
+          <div id="calendario" class="portal-section hidden fade-in">
+            <h2 class="text-2xl font-bold text-regula-navy mb-6">Calendario de Eventos Regulatorios</h2>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+              <div class="relative border-l-2 border-slate-200 ml-4 space-y-10" id="calendar-container">
+                 <!-- JS Injects Here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= NUEVO TRÁMITE ================= -->
+          <div id="nuevo-tramite" class="portal-section hidden fade-in">
+            <h2 class="text-2xl font-bold text-regula-navy mb-6">Iniciar Nuevo Requerimiento</h2>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+              <form onsubmit="event.preventDefault(); alert('Solicitud creada con éxito. Nos pondremos a trabajar en ello de inmediato.'); navigatePortal('dashboard');">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Tipo de Trámite a realizar</label>
+                    <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-regula-navy text-sm bg-slate-50">
+                      <option>Renovación de Registro Sanitario</option>
+                      <option>Registro Sanitario Nuevo</option>
+                      <option>Modificación Post-Registro</option>
+                      <option>Renovación de Licencia Sanitaria</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Producto o Licencia (Opcional)</label>
+                    <input type="text" placeholder="Ej. Nombre del producto" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-regula-navy text-sm bg-slate-50">
+                  </div>
+                </div>
+                <div class="mb-6">
+                  <label class="block text-sm font-bold text-slate-700 mb-2">Detalles para el analista</label>
+                  <textarea rows="4" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-regula-navy text-sm bg-slate-50" placeholder="Especifique si hay algún cambio..."></textarea>
+                </div>
+                <div class="flex justify-end gap-3">
+                  <button type="button" onclick="navigatePortal('dashboard')" class="px-6 py-3 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition">Cancelar</button>
+                  <button type="submit" class="bg-regula-navy text-regula-accent hover:bg-slate-800 px-6 py-3 rounded-xl text-sm font-bold transition shadow-md">Generar Solicitud</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- ================= MIS TRÁMITES (Solo contenedor base) ================= -->
+          <div id="mis-tramites" class="portal-section hidden fade-in">
+            <h2 class="text-2xl font-bold text-regula-navy mb-6">Expedientes en Curso</h2>
+            <div class="grid gap-4" id="tramites-container">
+              <!-- JS Injects -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+    
+    <!-- ========================================== -->
+    <!-- WIDGET: CHATBOT FLOTANTE INTELIGENTE       -->
+    <!-- ========================================== -->
+    <div id="chatbot-container" class="fixed bottom-6 right-6 z-50 flex flex-col items-end hidden">
+      <!-- Ventana -->
+      <div id="chatbot-window" class="hidden w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 mb-4 overflow-hidden flex flex-col fade-in">
+        <div class="bg-regula-navy text-white px-4 py-3 flex justify-between items-center shadow-md">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-regula-accent flex items-center justify-center text-regula-navy font-bold text-xs"><i class="fa-solid fa-robot"></i></div>
+            <div>
+              <span class="font-bold text-sm block leading-tight">Asistente Regulatorio</span>
+              <span class="text-[10px] text-regula-accent">En línea</span>
+            </div>
+          </div>
+          <button onclick="toggleChatbot()" class="text-slate-300 hover:text-white transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+        <div id="chatbot-messages" class="p-4 h-72 overflow-y-auto bg-slate-50 space-y-4 text-sm">
+          <!-- Saludo Dinámico insertado por JS -->
+        </div>
+        <div class="p-3 border-t border-slate-200 bg-white">
+          <form onsubmit="event.preventDefault(); handleChatbotMessage();" class="flex gap-2 relative">
+            <input type="text" id="chatbot-input" placeholder="Pregúntame cómo hacer algo..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl pl-3 pr-10 py-2.5 text-xs focus:outline-none focus:border-regula-navy">
+            <button type="submit" class="absolute right-1 top-1 bg-regula-navy hover:bg-slate-800 text-white w-8 h-8 rounded-lg flex items-center justify-center transition shadow-sm">
+              <i class="fa-solid fa-paper-plane text-[10px]"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+      <!-- Botón Flotante -->
+      <button onclick="toggleChatbot()" class="w-14 h-14 bg-regula-accent hover:bg-regula-accentHover text-regula-navy rounded-full shadow-2xl flex items-center justify-center text-2xl transition-transform transform hover:scale-110 border-2 border-white">
+        <i class="fa-solid fa-comment-dots"></i>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL DE ALERTAS (CUADRO DE EXPLICACIÓN)   -->
+  <!-- ========================================== -->
+  <div id="alerta-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[100] hidden flex items-center justify-center fade-in p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
+      <div class="bg-regula-navy px-5 py-4 flex justify-between items-center">
+        <h3 class="text-white font-bold text-lg flex items-center gap-2" id="alerta-modal-titulo"><i class="fa-solid fa-circle-exclamation text-regula-accent"></i> Detalle de Alerta</h3>
+        <button onclick="cerrarModalAlerta()" class="text-slate-300 hover:text-white transition"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="p-6">
+        <p class="text-slate-700 text-sm leading-relaxed" id="alerta-modal-mensaje"></p>
+        <div class="mt-6 flex justify-end">
+          <button onclick="cerrarModalAlerta()" class="bg-regula-navy hover:bg-slate-800 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-md">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- CONTROLADOR JAVASCRIPT (PERFILES Y BOT)    -->
+  <!-- ========================================== -->
+  <script>
+    // --- 1. BASE DE DATOS DE PERFILES Y SUS EMPRESAS ---
+    const perfilesData = {
+      oliver: {
+        name: "Oliver Garrido",
+        role: "Director Técnico (Q.F.)",
+        company: "Laboratorios FarmaVita S.A.",
+        initials: "OG",
+        kpis: { vigentes: 42, tramites: 6, vencimientos: 3, urgentes: 1 },
+        products: [
+          { name: "Amoxicilina 500mg", desc: "Cápsulas Duras", active: "Amoxicilina Trihidrato", reg: "PF-59821-23", exp: "14/05/2028", state: "VIGENTE", class: "bg-green-100 text-green-700 border-green-200" },
+          { name: "Losartán Potásico 50mg", desc: "Tabletas Recubiertas", active: "Losartán Potásico", reg: "PF-44219-22", exp: "22/11/2027", state: "VIGENTE", class: "bg-green-100 text-green-700 border-green-200" },
+          { name: "Ibuprofeno 400mg", desc: "Cápsulas Blandas", active: "Ibuprofeno", reg: "PF-11223-21", exp: "17/09/2026", state: "POR VENCER", class: "bg-red-100 text-red-700 border-red-200", rowClass: "bg-red-50/20" },
+          { name: "Salbutamol Aerosol", desc: "Inhalación (100mcg/dosis)", active: "Salbutamol Sulfato", reg: "N/A (En Trámite)", exp: "-", state: "EN PROCESO", class: "bg-blue-100 text-blue-700 border-blue-200" },
+          { name: "Metformina 850mg", desc: "Tabletas", active: "Metformina Clorhidrato", reg: "PF-88990-24", exp: "10/02/2029", state: "VIGENTE", class: "bg-green-100 text-green-700 border-green-200" },
+          { name: "Loratadina 10mg", desc: "Jarabe Pediátrico", active: "Loratadina", reg: "PF-33445-20", exp: "15/12/2025", state: "VIGENTE", class: "bg-green-100 text-green-700 border-green-200" },
+          { name: "Omeprazol 20mg", desc: "Cápsulas Gastrorresistentes", active: "Omeprazol", reg: "PF-77665-21", exp: "08/08/2026", state: "VIGENTE", class: "bg-green-100 text-green-700 border-green-200" },
+          { name: "Paracetamol 500mg", desc: "Tabletas", active: "Acetaminofén", reg: "PF-22110-21", exp: "05/10/2026", state: "POR VENCER", class: "bg-red-100 text-red-700 border-red-200", rowClass: "bg-red-50/20" }
+        ],
+        alerts: `
+          <div class="p-4 border-b border-slate-50 flex items-start gap-4">
+            <span class="mt-1 w-3 h-3 rounded-full bg-regula-semRojo shrink-0"></span>
+            <div class="flex-1"><span class="text-[10px] font-bold text-regula-semRojo uppercase">Vencimiento Crítico</span><p class="text-sm font-medium mt-0.5">Registro de <span class="font-bold">Ibuprofeno 400mg</span> vence en 24 días.</p></div>
+            <button onclick="mostrarDetalleAlerta('Vencimiento Inminente', 'El registro sanitario PF-11223-21 requiere ser ingresado de inmediato. Según el RTCA, si no se presenta el expediente de renovación antes de la fecha de caducidad, el producto perderá su vigencia legal y deberá salir del mercado nacional.')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-lg shrink-0">Detalle</button>
+          </div>
+          <div class="p-4 border-b border-slate-50 flex items-start gap-4">
+            <span class="mt-1 w-3 h-3 rounded-full bg-regula-semNaranja shrink-0"></span>
+            <div class="flex-1"><span class="text-[10px] font-bold text-regula-semNaranja uppercase">Prevención Documental</span><p class="text-sm font-medium mt-0.5">Falta CPP Consularizado para REN-2026-034.</p></div>
+            <button onclick="mostrarDetalleAlerta('Prevención en Ministerio', 'El Departamento de Regulación ha emitido una previa porque el Certificado de Libre Venta (CPP) adjunto no cuenta con la apostilla o pases de ley correspondientes. Por favor, solicite el documento original legalizado al fabricante.')" class="text-xs bg-regula-navy text-white font-bold px-3 py-1.5 rounded-lg shrink-0">Revisar</button>
+          </div>
+        `,
+        recent: `
+          <div class="mb-4">
+            <div class="flex justify-between items-start mb-2"><div><span class="text-sm font-bold text-regula-navy">REN-2026-034</span><p class="text-xs text-slate-500">Renovación - Amoxicilina</p></div><span class="text-[10px] bg-orange-50 text-orange-600 font-bold px-2 py-1 rounded border border-orange-200">Revisión Docs</span></div>
+            <div class="w-full bg-slate-100 rounded-full h-2"><div class="bg-regula-semNaranja h-2 rounded-full" style="width: 25%"></div></div>
+          </div>
+        `,
+        tramites: `
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between hover:border-regula-accent transition cursor-pointer" onclick="navigatePortal('nuevo-tramite')">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-rotate"></i></div>
+              <div>
+                <h3 class="font-bold text-regula-navy text-base">REN-2026-034: Renovación de Registro</h3><p class="text-sm text-slate-500">Producto: Amoxicilina 500mg</p>
+                <p class="text-xs text-orange-600 font-bold mt-1.5"><i class="fa-solid fa-triangle-exclamation"></i> Requiere Certificado Libre Venta (CPP)</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-bold bg-orange-100 text-orange-700 px-3 py-1 rounded-full">Revisión (25%)</span>
+            </div>
+          </div>
+        `,
+        licenses: `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 relative overflow-hidden">
+            <div class="absolute right-0 top-0 w-2 h-full bg-regula-semVerde"></div>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-regula-navy text-xl"><i class="fa-solid fa-building-circle-check"></i></div>
+              <div>
+                <h3 class="font-bold text-regula-navy text-lg">Licencia Sanitaria de Funcionamiento</h3><p class="text-sm text-slate-500">Droguería y Laboratorio Farmacéutico</p>
+                <div class="mt-4 space-y-1 text-sm bg-slate-50 p-3 rounded-lg border border-slate-100"><p><span class="font-semibold text-slate-600">No. Licencia:</span> LS-2022-045</p><p><span class="font-semibold text-slate-600">Director Técnico:</span> Oliver Garrido (Q.F.)</p><p><span class="font-semibold text-slate-600">Vencimiento:</span> 15/12/2027</p></div>
+                <button onclick="descargarLicenciaPDF('Licencia Sanitaria de Funcionamiento', 'LS-2022-045')" class="mt-4 text-xs font-bold bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-lg hover:bg-slate-50 transition"><i class="fa-solid fa-file-pdf text-red-500 mr-1"></i> Descargar Resolución</button>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 relative overflow-hidden">
+            <div class="absolute right-0 top-0 w-2 h-full bg-regula-semAmarillo"></div>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-regula-navy text-xl"><i class="fa-solid fa-pills"></i></div>
+              <div>
+                <h3 class="font-bold text-regula-navy text-lg">Licencia de Sustancias Controladas</h3><p class="text-sm text-slate-500">Manejo de Estupefacientes</p>
+                <div class="mt-4 space-y-1 text-sm bg-yellow-50/50 p-3 rounded-lg border border-yellow-100"><p><span class="font-semibold text-slate-600">No. Licencia:</span> LSC-2025-012</p><p><span class="font-semibold text-slate-600 text-yellow-700">Vencimiento:</span> 30/11/2026 (Faltan 98 días)</p></div>
+                <button onclick="descargarLicenciaPDF('Licencia de Sustancias Controladas', 'LSC-2025-012')" class="mt-4 text-xs font-bold bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-lg hover:bg-slate-50 transition"><i class="fa-solid fa-file-pdf text-red-500 mr-1"></i> Descargar Resolución</button>
+              </div>
+            </div>
+          </div>
+        `,
+        calendar: `
+          <div class="relative pl-8 mb-6">
+            <div class="absolute w-5 h-5 bg-regula-semRojo rounded-full -left-[11px] top-0 border-4 border-white shadow"></div>
+            <span class="text-[10px] font-bold text-regula-semRojo uppercase mb-1 block">17 Sep 2026</span>
+            <h4 class="text-base font-bold text-regula-navy">Caducidad Registro Sanitario (Ibuprofeno)</h4>
+            <p class="text-sm text-slate-600 mt-1">Fecha límite impuesta por el MSPAS para ingresar el dossier de renovación (PF-11223-21).</p>
+          </div>
+          <div class="relative pl-8 mb-6">
+            <div class="absolute w-5 h-5 bg-regula-navy rounded-full -left-[11px] top-0 border-4 border-white shadow"></div>
+            <span class="text-[10px] font-bold text-slate-500 uppercase mb-1 block">01 Oct 2026</span>
+            <h4 class="text-base font-bold text-regula-navy">Auditoría Previa de BPM</h4>
+            <p class="text-sm text-slate-600 mt-1">Revisión de manuales en instalaciones de Laboratorios FarmaVita por el equipo de REGULARPHARMA.</p>
+          </div>
+          <div class="relative pl-8 mb-6">
+            <div class="absolute w-5 h-5 bg-regula-semAmarillo rounded-full -left-[11px] top-0 border-4 border-white shadow"></div>
+            <span class="text-[10px] font-bold text-yellow-600 uppercase mb-1 block">30 Nov 2026</span>
+            <h4 class="text-base font-bold text-regula-navy">Renovación Licencia Precursores</h4>
+            <p class="text-sm text-slate-600 mt-1">Vencimiento de la licencia LSC-2025-012. Iniciar gestión 30 días antes.</p>
+          </div>
+        `
+      },
+      javier: {
+        name: "Javier Marroquín",
+        role: "Gerente de Asuntos Regulatorios",
+        company: "BioFarma Internacional S.A.",
+        initials: "JM",
+        kpis: { vigentes: 12, tramites: 5, vencimientos: 1, urgentes: 0 },
+        products: [
+          { name: "Colágeno Hidrolizado Max", desc: "Polvo Soluble 500g", active: "Colágeno, Vitamina C", reg: "SU-1022-24", exp: "10/01/2029", state: "VIGENTE", class: "bg-green-100 text-green-700 border-green-200" },
+          { name: "Crema Facial Anti-edad", desc: "Crema Tópica 50ml", active: "Ácido Hialurónico, Retinol", reg: "CO-9988-21", exp: "05/11/2026", state: "POR VENCER", class: "bg-red-100 text-red-700 border-red-200", rowClass: "bg-red-50/20" },
+          { name: "Shampoo Anticaída Forte", desc: "Frasco 250ml", active: "Minoxidil, Biotina", reg: "CO-3321-22", exp: "12/08/2027", state: "VIGENTE", class: "bg-green-100 text-green-700 border-green-200" },
+          { name: "Protector Solar SPF 50", desc: "Crema Corporal", active: "Óxido de Zinc", reg: "CO-5566-23", exp: "01/04/2028", state: "VIGENTE", class: "bg-green-100 text-green-700 border-green-200" },
+          { name: "Suero de Vitamina C", desc: "Gotero 30ml", active: "Vitamina C Pura", reg: "CO-1144-21", exp: "15/02/2026", state: "VIGENTE", class: "bg-green-100 text-green-700 border-green-200" },
+          { name: "Loción Corporal Hidratante", desc: "Frasco 500ml", active: "Aloe Vera, Glicerina", reg: "CO-9981-22", exp: "20/09/2027", state: "VIGENTE", class: "bg-green-100 text-green-700 border-green-200" },
+          { name: "Mascarilla Capilar Argán", desc: "Tarro 200g", active: "Aceite de Argán", reg: "N/A (En Trámite)", exp: "-", state: "EN PROCESO", class: "bg-blue-100 text-blue-700 border-blue-200" },
+          { name: "Gel Limpiador Facial", desc: "Tubo 150ml", active: "Ácido Salicílico", reg: "CO-8877-24", exp: "30/05/2029", state: "VIGENTE", class: "bg-green-100 text-green-700 border-green-200" }
+        ],
+        alerts: `
+          <div class="p-4 border-b border-slate-50 flex items-start gap-4">
+            <span class="mt-1 w-3 h-3 rounded-full bg-regula-semAmarillo shrink-0"></span>
+            <div class="flex-1"><span class="text-[10px] font-bold text-yellow-600 uppercase">Aviso de Renovación</span><p class="text-sm font-medium mt-0.5">El cosmético <span class="font-bold">Crema Facial Anti-edad</span> vence en 2 meses.</p></div>
+            <button onclick="mostrarDetalleAlerta('Recordatorio de Renovación', 'El producto cosmético está a 60 días de caducar. Le sugerimos solicitar la fórmula cuali-cuantitativa actualizada y el Certificado de Buenas Prácticas al laboratorio fabricante para armar el dossier a tiempo.')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-lg shrink-0">Revisar</button>
+          </div>
+        `,
+        recent: `
+          <div class="mb-4">
+            <div class="flex justify-between items-start mb-2"><div><span class="text-sm font-bold text-regula-navy">REG-2026-210</span><p class="text-xs text-slate-500">Registro - Mascarilla Capilar</p></div><span class="text-[10px] bg-blue-50 text-blue-600 font-bold px-2 py-1 rounded border border-blue-200">Evaluación Autoridad</span></div>
+            <div class="w-full bg-slate-100 rounded-full h-2"><div class="bg-blue-500 h-2 rounded-full" style="width: 80%"></div></div>
+          </div>
+        `,
+        tramites: `
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between hover:border-regula-accent transition cursor-pointer" onclick="navigatePortal('nuevo-tramite')">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-file-circle-plus"></i></div>
+              <div>
+                <h3 class="font-bold text-regula-navy text-base">REG-2026-210: Registro Sanitario</h3><p class="text-sm text-slate-500">Producto: Mascarilla Capilar Argán</p>
+                <p class="text-xs text-slate-500 mt-1.5"><i class="fa-solid fa-building-columns"></i> Evaluando en Ventanilla</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-bold bg-blue-100 text-blue-700 px-3 py-1 rounded-full">Evaluación (80%)</span>
+            </div>
+          </div>
+        `,
+        licenses: `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 relative overflow-hidden">
+            <div class="absolute right-0 top-0 w-2 h-full bg-regula-semVerde"></div>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-regula-navy text-xl"><i class="fa-solid fa-pump-soap"></i></div>
+              <div>
+                <h3 class="font-bold text-regula-navy text-lg">Licencia Fabricante de Cosméticos</h3><p class="text-sm text-slate-500">Laboratorio de Producción Nacional</p>
+                <div class="mt-4 space-y-1 text-sm bg-slate-50 p-3 rounded-lg border border-slate-100"><p><span class="font-semibold text-slate-600">No. Licencia:</span> LC-2023-010</p><p><span class="font-semibold text-slate-600">Gerente:</span> Javier Marroquín</p><p><span class="font-semibold text-slate-600">Vencimiento:</span> 20/02/2028</p></div>
+                <button onclick="descargarLicenciaPDF('Licencia Fabricante de Cosméticos', 'LC-2023-010')" class="mt-4 text-xs font-bold bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-lg hover:bg-slate-50 transition"><i class="fa-solid fa-file-pdf text-red-500 mr-1"></i> Descargar Resolución</button>
+              </div>
+            </div>
+          </div>
+        `,
+        calendar: `
+          <div class="relative pl-8 mb-6">
+            <div class="absolute w-5 h-5 bg-regula-semAmarillo rounded-full -left-[11px] top-0 border-4 border-white shadow"></div>
+            <span class="text-[10px] font-bold text-yellow-600 uppercase mb-1 block">05 Nov 2026</span>
+            <h4 class="text-base font-bold text-regula-navy">Vencimiento Crema Facial</h4>
+            <p class="text-sm text-slate-600 mt-1">Se recomienda iniciar la recopilación del dossier de renovación cosmética.</p>
+          </div>
+        `
+      },
+      bryan: {
+        name: "Bryan Bran",
+        role: "Asesor Regulatorio Externo",
+        company: "Distribuidora Médica Global",
+        initials: "BB",
+        kpis: { vigentes: 45, tramites: 2, vencimientos: 0, urgentes: 1 },
+        products: [
+          { name: "Jeringas Descartables 5ml", desc: "Caja x 100", active: "Polipropileno Estéril", reg: "DM-3001-20", exp: "12/12/2025", state: "VIGENTE", class: "bg-green-100 text-green-700 border-green-200" },
+          { name: "Monitor de Presión Arterial", desc: "Digital Automático", active: "Equipo Clase IIa", reg: "DM-8890-25", exp: "30/08/2030", state: "VIGENTE", class: "bg-green-100 text-green-700 border-green-200" },
+          { name: "Guantes Quirúrgicos", desc: "Látex Estéril", active: "Látex Natural", reg: "N/A (Aduana)", exp: "-", state: "RETENIDO", class: "bg-red-100 text-red-700 border-red-200", rowClass: "bg-red-50/20" },
+          { name: "Mascarillas KN95", desc: "Caja x 50", active: "Filtro Meltblown", reg: "DM-5544-22", exp: "10/10/2027", state: "VIGENTE", class: "bg-green-100 text-green-700 border-green-200" },
+          { name: "Ecógrafo Portátil", desc: "Ultrasonido Médico", active: "Equipo Clase IIb", reg: "N/A (En Trámite)", exp: "-", state: "EN PROCESO", class: "bg-blue-100 text-blue-700 border-blue-200" },
+          { name: "Catéteres Intravenosos", desc: "Calibre 20G", active: "Teflón Estéril", reg: "DM-1122-21", exp: "01/01/2026", state: "VIGENTE", class: "bg-green-100 text-green-700 border-green-200" },
+          { name: "Termómetro Infrarrojo", desc: "Digital", active: "Sensor Infrarrojo", reg: "DM-9988-23", exp: "15/05/2028", state: "VIGENTE", class: "bg-green-100 text-green-700 border-green-200" },
+          { name: "Oxímetro de Pulso", desc: "Uso Pediátrico", active: "Equipo Clase IIa", reg: "DM-7744-24", exp: "20/11/2029", state: "VIGENTE", class: "bg-green-100 text-green-700 border-green-200" }
+        ],
+        alerts: `
+          <div class="p-4 border-b border-slate-50 flex items-start gap-4">
+            <span class="mt-1 w-3 h-3 rounded-full bg-regula-semRojo shrink-0"></span>
+            <div class="flex-1"><span class="text-[10px] font-bold text-regula-semRojo uppercase">Rechazo de Importación</span><p class="text-sm font-medium mt-0.5">Permiso de Importación de <span class="font-bold">Guantes Quirúrgicos</span> retenido en VUCE.</p></div>
+            <button onclick="mostrarDetalleAlerta('Retención Aduanal (VUCE)', 'El permiso de importación fue denegado debido a una discrepancia técnica. El número de lote en la Factura Comercial (Lote #9982) no coincide con el Certificado de Análisis de Calidad adjunto (Lote #9981). Por favor solicite la corrección documental al proveedor inmediatamente para liberar el embarque.')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-lg shrink-0">Revisar</button>
+          </div>
+        `,
+        recent: `
+          <div class="mb-4">
+            <div class="flex justify-between items-start mb-2"><div><span class="text-sm font-bold text-regula-navy">IMP-2026-004</span><p class="text-xs text-slate-500">Permiso Importación - Ecógrafo</p></div><span class="text-[10px] bg-orange-50 text-orange-600 font-bold px-2 py-1 rounded border border-orange-200">Revisión VUCE</span></div>
+            <div class="w-full bg-slate-100 rounded-full h-2"><div class="bg-regula-semNaranja h-2 rounded-full" style="width: 50%"></div></div>
+          </div>
+        `,
+        tramites: `
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between hover:border-regula-accent transition cursor-pointer" onclick="navigatePortal('nuevo-tramite')">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-truck-fast"></i></div>
+              <div>
+                <h3 class="font-bold text-regula-navy text-base">IMP-2026-004: Permiso Importación</h3><p class="text-sm text-slate-500">Producto: Ecógrafo Portátil</p>
+                <p class="text-xs text-orange-600 font-bold mt-1.5"><i class="fa-solid fa-clock"></i> Revisión en Ventanilla (VUCE)</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-bold bg-orange-100 text-orange-700 px-3 py-1 rounded-full">Proceso (50%)</span>
+            </div>
+          </div>
+        `,
+        licenses: `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 relative overflow-hidden">
+            <div class="absolute right-0 top-0 w-2 h-full bg-regula-semVerde"></div>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-regula-navy text-xl"><i class="fa-solid fa-truck-medical"></i></div>
+              <div>
+                <h3 class="font-bold text-regula-navy text-lg">Licencia Distribuidora Dispositivos Médicos</h3><p class="text-sm text-slate-500">Equipos e Insumos Hospitalarios</p>
+                <div class="mt-4 space-y-1 text-sm bg-slate-50 p-3 rounded-lg border border-slate-100"><p><span class="font-semibold text-slate-600">No. Licencia:</span> LDM-2021-105</p><p><span class="font-semibold text-slate-600">Asesor:</span> Bryan Bran</p><p><span class="font-semibold text-slate-600">Vencimiento:</span> 01/09/2026</p></div>
+                <button onclick="descargarLicenciaPDF('Licencia Distribuidora Dispositivos Médicos', 'LDM-2021-105')" class="mt-4 text-xs font-bold bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-lg hover:bg-slate-50 transition"><i class="fa-solid fa-file-pdf text-red-500 mr-1"></i> Descargar Resolución</button>
+              </div>
+            </div>
+          </div>
+        `,
+        calendar: `
+          <div class="relative pl-8 mb-6">
+            <div class="absolute w-5 h-5 bg-regula-navy rounded-full -left-[11px] top-0 border-4 border-white shadow"></div>
+            <span class="text-[10px] font-bold text-slate-500 uppercase mb-1 block">01 Sep 2026</span>
+            <h4 class="text-base font-bold text-regula-navy">Renovación LDM-2021-105</h4>
+            <p class="text-sm text-slate-600 mt-1">Cita en ventanilla para entregar expediente de licencia de distribuidora.</p>
+          </div>
+        `
+      }
+    };
+
+    let currentUserKey = 'oliver';
+
+    // --- 2. LÓGICA DE NAVEGACIÓN Y SCROLL ---
+    function scrollToContacto() {
+      document.getElementById('view-landing').scrollTo({ top: document.getElementById('contacto').offsetTop, behavior: 'smooth' });
+    }
+
+    function switchAppView(viewId) {
+      document.querySelectorAll('.app-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById(viewId).classList.remove('hidden');
+    }
+
+    function navigatePortal(sectionId) {
+      document.querySelectorAll('.portal-section').forEach(sec => sec.classList.add('hidden'));
+      const activeSection = document.getElementById(sectionId);
+      if(activeSection) activeSection.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-white/10', 'text-white');
+        btn.classList.add('text-slate-300');
+      });
+
+      const targetBtn = document.querySelector(`.nav-btn[data-target="${sectionId}"]`);
+      if(targetBtn) {
+        targetBtn.classList.remove('text-slate-300');
+        targetBtn.classList.add('bg-white/10', 'text-white');
+      }
+      
+      const scrollArea = document.getElementById('portal-scroll');
+      if(scrollArea) scrollArea.scrollTo(0,0);
+    }
+
+    // --- LÓGICA DEL MODAL DE ALERTAS ---
+    function mostrarDetalleAlerta(titulo, mensaje) {
+      document.getElementById('alerta-modal-titulo').innerHTML = `<i class="fa-solid fa-circle-exclamation text-regula-accent"></i> ${titulo}`;
+      document.getElementById('alerta-modal-mensaje').innerText = mensaje;
+      document.getElementById('alerta-modal').classList.remove('hidden');
+    }
+
+    function cerrarModalAlerta() {
+      document.getElementById('alerta-modal').classList.add('hidden');
+    }
+
+    // --- 3. CARGA DE PERFILES DINÁMICOS ---
+    function doLogin() {
+      const select = document.getElementById('user-select');
+      currentUserKey = select.value;
+      const data = perfilesData[currentUserKey];
+
+      // Insertar Textos y KPIs
+      document.querySelectorAll('.user-name').forEach(el => el.innerText = data.name);
+      document.querySelectorAll('.user-role').forEach(el => el.innerText = data.role);
+      document.querySelectorAll('.company-name').forEach(el => el.innerText = data.company);
+      document.querySelectorAll('.user-initials').forEach(el => el.innerText = data.initials);
+      
+      document.querySelector('.kpi-vigentes').innerText = data.kpis.vigentes;
+      document.querySelector('.kpi-tramites').innerText = data.kpis.tramites;
+      document.querySelector('.kpi-vencimientos').innerText = data.kpis.vencimientos;
+      document.querySelector('.kpi-urgentes').innerText = data.kpis.urgentes;
+
+      // Inyectar HTML en bloques correspondientes
+      document.getElementById('alerts-container').innerHTML = data.alerts;
+      document.getElementById('recent-container').innerHTML = data.recent;
+      document.getElementById('licencias-container').innerHTML = data.licenses;
+      document.getElementById('calendar-container').innerHTML = data.calendar;
+      document.getElementById('tramites-container').innerHTML = data.tramites;
+
+      // Generar Tabla de Productos
+      let prodHtml = "";
+      data.products.forEach(p => {
+        prodHtml += `
+          <tr class="hover:bg-slate-50 transition ${p.rowClass || ''}">
+            <td class="px-5 py-4"><p class="font-bold text-regula-navy text-sm">${p.name}</p><p class="text-xs text-slate-500">${p.desc}</p></td>
+            <td class="px-5 py-4 text-slate-600">${p.active}</td>
+            <td class="px-5 py-4 font-mono text-xs text-slate-500">${p.reg}</td>
+            <td class="px-5 py-4 text-slate-600 font-medium">${p.exp}</td>
+            <td class="px-5 py-4 text-center"><span class="px-2 py-1 text-[10px] font-bold rounded border ${p.class}">${p.state}</span></td>
+            <td class="px-5 py-4 text-center">
+              ${p.state === 'VIGENTE' ? `<button onclick="descargarPDFProducto('${p.name}', '${p.reg}')" class="text-regula-semRojo hover:text-red-700 transition" title="Descargar Certificado PDF"><i class="fa-solid fa-file-pdf text-lg"></i></button>` : `<span class="text-slate-300"><i class="fa-solid fa-file-pdf text-lg"></i></span>`}
+            </td>
+          </tr>
+        `;
+      });
+      document.getElementById('products-table').innerHTML = prodHtml;
+
+      // Configurar Chatbot inicial
+      document.getElementById('chatbot-container').classList.remove('hidden');
+      document.getElementById('chatbot-messages').innerHTML = `
+        <div class="flex items-start gap-2">
+          <div class="w-6 h-6 rounded-full bg-regula-accent shrink-0 flex items-center justify-center text-regula-navy text-[10px]"><i class="fa-solid fa-robot"></i></div>
+          <div class="bg-white border border-slate-200 p-2.5 rounded-2xl rounded-tl-none shadow-sm text-slate-700 text-xs">
+            ¡Hola, ${data.name}! Soy el asistente virtual de REGULARPHARMA GT S.A. ¿Qué trámite o consulta necesitas resolver hoy?
+          </div>
+        </div>
+      `;
+
+      switchAppView('view-portal');
+      navigatePortal('dashboard');
+    }
+
+    // --- 4. LÓGICA DEL CHATBOT INTELIGENTE MEJORADO ---
+    function toggleChatbot() {
+      document.getElementById('chatbot-window').classList.toggle('hidden');
+    }
+
+    function handleChatbotMessage() {
+      const input = document.getElementById('chatbot-input');
+      const message = input.value.trim();
+      if(!message) return;
+
+      const chatMessages = document.getElementById('chatbot-messages');
+      // Imprime el mensaje del usuario
+      chatMessages.insertAdjacentHTML('beforeend', `
+        <div class="flex flex-col items-end fade-in mt-3">
+          <div class="bg-regula-navy text-white py-2 px-3 rounded-2xl rounded-tr-sm max-w-[85%] shadow-sm text-xs">${message}</div>
+        </div>
+      `);
+      input.value = '';
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      // Lógica de Inteligencia del Bot mejorada (Acción > Información)
+      let lower = message.toLowerCase();
+      let responseText = "";
+
+      // Prioridad 1: Acción (hacer registro, iniciar, renovar)
+      if(lower.includes("nuevo") || lower.includes("iniciar") || lower.includes("tramite") || lower.includes("trámite") || lower.includes("renovar") || lower.includes("renovacion") || lower.includes("renovación") || (lower.includes("hacer") && lower.includes("registro")) || lower.includes("ingresar")) {
+        responseText = `
+          ¡Con gusto! Para iniciar una gestión (Renovaciones o Registros Nuevos), ingresa a la sección de <b>Iniciar Trámite</b> y llena el formulario. <br><br>
+          <button onclick="navigatePortal('nuevo-tramite'); toggleChatbot();" class="bg-regula-navy text-white px-3 py-1.5 rounded text-[10px] hover:bg-slate-800 transition shadow-md w-full">Ir a Iniciar Trámite <i class="fa-solid fa-arrow-right ml-1"></i></button>
+        `;
+      } 
+      // Prioridad 2: Ver productos o exportar excel
+      else if (lower.includes("producto") || lower.includes("catalogo") || lower.includes("catálogo") || lower.includes("excel") || lower.includes("descargar")) {
+        responseText = `
+          Toda la base de datos de los registros sanitarios de tu empresa está en <b>Mis Productos</b>. Ahí puedes descargar el PDF de cada registro o el Excel completo. <br><br>
+          <button onclick="navigatePortal('mis-productos'); toggleChatbot();" class="bg-regula-navy text-white px-3 py-1.5 rounded text-[10px] hover:bg-slate-800 transition shadow-md w-full">Ver Catálogo de Productos <i class="fa-solid fa-arrow-right ml-1"></i></button>
+        `;
+      } 
+      // Prioridad 3: Ver licencias o resoluciones
+      else if (lower.includes("licencia") || lower.includes("resolucion") || lower.includes("resolución")) {
+        responseText = `
+          Tus resoluciones aprobadas se encuentran en <b>Mis Licencias</b>. Podrás ver el estado de tu licencia y descargar el documento oficial de funcionamiento. <br><br>
+          <button onclick="navigatePortal('licencias'); toggleChatbot();" class="bg-regula-navy text-white px-3 py-1.5 rounded text-[10px] hover:bg-slate-800 transition shadow-md w-full">Ir a Mis Licencias <i class="fa-solid fa-arrow-right ml-1"></i></button>
+        `;
+      } 
+      // Prioridad 4: Ver fechas y calendario (Solo si NO hay intención de iniciar trámite)
+      else if (lower.includes("calendario") || lower.includes("fecha") || lower.includes("cuando") || lower.includes("vence") || lower.includes("vencimiento")) {
+        responseText = `
+          Contamos con un timeline con todas tus fechas importantes. Para ver los próximos vencimientos, visita el <b>Calendario Regulatorio</b>. <br><br>
+          <button onclick="navigatePortal('calendario'); toggleChatbot();" class="bg-regula-navy text-white px-3 py-1.5 rounded text-[10px] hover:bg-slate-800 transition shadow-md w-full">Abrir Calendario <i class="fa-solid fa-arrow-right ml-1"></i></button>
+        `;
+      } 
+      // Default
+      else {
+        responseText = `He registrado tu consulta, un analista de REGULARPHARMA GT la revisará pronto. Si deseas navegar rápidamente, puedes pedirme ir a "Productos", "Licencias", "Nuevo Trámite" o "Calendario".`;
+      }
+
+      // El bot responde después de un pequeño retraso
+      setTimeout(() => {
+        chatMessages.insertAdjacentHTML('beforeend', `
+          <div class="flex items-start gap-2 fade-in mt-3">
+            <div class="w-6 h-6 rounded-full bg-regula-accent shrink-0 flex items-center justify-center text-regula-navy text-[10px]"><i class="fa-solid fa-robot"></i></div>
+            <div class="bg-white border border-slate-200 p-2.5 rounded-2xl rounded-tl-none shadow-sm text-slate-700 text-xs leading-relaxed w-full">
+              ${responseText}
+            </div>
+          </div>
+        `);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }, 700);
+    }
+
+    // --- 5. EXPORTAR EXCEL Y PDFS DINÁMICOS ---
+    function exportarExcel() {
+      const data = perfilesData[currentUserKey];
+      let csvContent = "data:text/csv;charset=utf-8,\uFEFF";
+      csvContent += '"Nombre Comercial y Forma","Principio Activo","No. Registro Sanitario","Fecha de Vencimiento","Estado"\r\n';
+      
+      data.products.forEach(p => {
+        csvContent += `"${p.name} - ${p.desc}","${p.active}","${p.reg}","${p.exp}","${p.state}"\r\n`;
+      });
+
+      var link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", `Catalogo_${data.company.replace(/ /g, "_")}.csv`);
+      document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    }
+
+    // PDF 1: Generador de PDF de Licencias
+    function descargarLicenciaPDF(nombreLicencia, numeroLicencia) {
+      const data = perfilesData[currentUserKey];
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      doc.setFont("helvetica", "bold"); doc.setFontSize(16);
+      doc.text("MINISTERIO DE SALUD PÚBLICA Y ASISTENCIA SOCIAL", 105, 30, null, null, "center");
+      doc.text("DEPARTAMENTO DE REGULACIÓN (DRCPFA)", 105, 40, null, null, "center");
+      doc.setFontSize(14); doc.setTextColor(15, 37, 55); 
+      doc.text(nombreLicencia.toUpperCase(), 105, 60, null, null, "center");
+      doc.setLineWidth(0.5); doc.line(20, 65, 190, 65);
+      
+      doc.setFont("helvetica", "normal"); doc.setFontSize(12); doc.setTextColor(0, 0, 0);
+      doc.text(`No. Licencia / Resolución: ${numeroLicencia}`, 20, 85);
+      doc.text(`Establecimiento: ${data.company}`, 20, 95);
+      doc.text(`Responsable Técnico: ${data.role} ${data.name}`, 20, 105);
+      doc.text("Agencia Tramitadora: REGULARPHARMA GT S.A.", 20, 115);
+      
+      doc.text("Por este medio se hace constar que el establecimiento cumple satisfactoriamente con los", 20, 145);
+      doc.text("requisitos técnicos y legales exigidos por el Código de Salud para su funcionamiento.", 20, 152);
+      
+      doc.setFont("helvetica", "bold");
+      doc.text("___________________________________", 105, 210, null, null, "center");
+      doc.text("Sello y Firma Autorizada MSPAS", 105, 220, null, null, "center");
+      
+      doc.save(`${numeroLicencia}_${data.company.replace(/ /g, "_")}.pdf`);
+    }
+
+    // PDF 2: Generador de PDF de Registros Sanitarios (Productos)
+    function descargarPDFProducto(nombreProducto, registroSanitario) {
+      const data = perfilesData[currentUserKey];
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      doc.setFont("helvetica", "bold"); doc.setFontSize(16);
+      doc.text("MINISTERIO DE SALUD PÚBLICA Y ASISTENCIA SOCIAL", 105, 30, null, null, "center");
+      doc.text("DEPARTAMENTO DE REGULACIÓN (DRCPFA)", 105, 40, null, null, "center");
+      doc.setFontSize(14); doc.setTextColor(15, 37, 55); 
+      doc.text("CERTIFICADO DE REGISTRO SANITARIO", 105, 60, null, null, "center");
+      doc.setLineWidth(0.5); doc.line(20, 65, 190, 65);
+      
+      doc.setFont("helvetica", "normal"); doc.setFontSize(12); doc.setTextColor(0, 0, 0);
+      doc.text(`Producto: ${nombreProducto}`, 20, 85);
+      doc.text(`No. Registro: ${registroSanitario}`, 20, 95);
+      doc.text(`Titular: ${data.company}`, 20, 105);
+      doc.text("Estado: APROBADO Y VIGENTE", 20, 115);
+      
+      doc.text("Por este medio se certifica la inscripción y autorización para la comercialización", 20, 145);
+      doc.text("del producto referenciado en el territorio de la República de Guatemala.", 20, 152);
+      
+      doc.setFont("helvetica", "bold");
+      doc.text("___________________________________", 105, 210, null, null, "center");
+      doc.text("Sello y Firma Autorizada MSPAS", 105, 220, null, null, "center");
+      
+      doc.save(`Registro_${registroSanitario.replace(/[^a-zA-Z0-9]/g, "_")}.pdf`);
+    }
+  </script>
+</body>
+</html>
